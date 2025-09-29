@@ -1,0 +1,161 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Top bar */
+.top-bar {
+    background: #111;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 20px;
+    font-size: 14px;
+}
+
+.top-bar i {
+    margin-right: 8px;
+}
+
+/* Navbar */
+header {
+    background: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 20px;
+    position: relative; /* Needed for dropdown positioning */
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+nav ul li.active a {
+    background: #d22;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* Dropdown menu */
+nav ul li ul.menu {
+    display: none;
+    position: absolute;
+    top: 100%; /* Directly below the parent */
+    left: 0;
+    background-color: #222;
+    border: 2px solid red;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    margin-top: 10px;
+    width: 200px;
+    z-index: 100;
+}
+
+nav ul li ul.menu li {
+    padding: 10px;
+    margin: 0;
+}
+
+/* nav ul li ul.menu li:nth-child(1) {
+    background-color: #c0392b; /* second item red */
+} */
+
+nav ul li ul.menu li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+}
+
+nav ul li ul.menu li:hover {
+    background-color: #c0392b;
+}
+
+/* Show dropdown on hover */
+nav ul li:hover ul.menu {
+    display: block;
+}
+
+/* Hero section */
+.hero {
+    position: relative;
+}
+
+.hero .bg {
+    width: 100%;
+    height: auto;
+}
+
+.hero .content {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    color: rgb(0, 0, 0);
+    max-width: 500px;
+}
+
+.hero h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.hero .btn {
+    background: #d22;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+/* Arrows */
+.hero .arrows {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero .arrows button {
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    padding: 8px;
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+.container {
+    background-color: #111;
+}

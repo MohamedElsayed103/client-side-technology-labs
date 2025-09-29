@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <button onclick="openNewWindow()">open new window</button>
+
+
+    <div id="something">
+        <h2>Hello</h2>
+    </div>
+    <a id="myLink" href="https://google.com">google</a>
+    <button onclick="stopInterval()"> stop interval </button>
+    <button onclick="stopTimeOut()"> stop time out</button>
+    <ul id="myList">
+        <li>mohamed</li>
+        <li>fares</li>
+        <li>omar</li>
+        <li>ahmed</li>
+    </ul>
+       <form name="myForm">
+    <input type="text" name="username" value="john">
+    <input type="password" name="password" value="1234">
+    <input type="submit">
+  </form>
+    <img src="https://www.ultimatewb.com/blog/wp-content/uploads/html-js-css-website-coding.jpg" alt="">
+    <img src="https://kinsta.com/wp-content/uploads/2022/06/html-css-javascript-differences.png" alt="">
+    
+    <script>
+// 1. Open a new window with a specific URL and size, then close it after 3 seconds using JavaScript.
+    var newWin;
+    function openNewWindow() {
+        newWin = window.open("index.html", "", "width=500, height=500");
+        setTimeout(closeWindow,3000)
+    }
+    function closeWindow(){
+        newWin.close()
+    }
+// 2. Display the browser's user agent string in an alert.
+    
+    alert(navigator.userAgent)
+
+// 3. Use `navigator` to detect if the browser is online or offline and log the result.
+
+    console.log(navigator.onLine)
+
+// 4. Write code to reload the current page after 5 seconds.
+
+    // function reload(){
+    //     window.reload()
+    // }
+
+    // setTimeout(reload,5000)
+
+// 5. Get the current page URL, protocol, and hostname using `location` and log them.
+
+    console.log(location.href)
+    console.log(location.protocol)
+    console.log(location.hostname)
+
+// 6. Use `history` to go back one page, then forward one page (write the code, don't actually run it).
+
+    // history.back()
+    // history.forward()
+
+// 7. Show the screen width and height in a div -change the div content- on the page.
+
+document.getElementById("something").innerHTML = screen.width+ " " + screen.height;
+
+
+// 8. Use `setTimeout` to change the content of a hyperlink -a- with a new content after 2 seconds, and provide a button to cancel it.
+
+function changeUrl(){
+    document.getElementById("myLink").innerHTML = "facebook";
+    document.getElementById("myLink").href = "https://facebook.com";
+}
+
+timeee=setTimeout(changeUrl,2000)
+
+function stopTimeOut(){
+    clearTimeout(timeee)
+}
+
+// 9. Use `setInterval` to update the time  on the page title every second, and a button to stop it.
+
+   inter = setInterval(function(){
+        document.children[0].childNodes[0].childNodes[5].textContent = Date()
+    },1000)
+    function stopInterval(){
+        clearInterval(inter)
+    }
+
+// 10. Show a confirm dialog asking "Do you want to continue?" and log the user's choice("user said yes", "user said no").
+
+    var bool = confirm("Do you want to continue?");
+  if (bool) {
+    console.log("user said yes");
+  } else {
+    console.log("user said no");
+  }
+
+// ---
+// DOM Traversal (Nodes, Elements, Collections)
+
+// 11. Select the first `<ul>` in the document and log its `childNodes` and `children` properties. Explain the difference in a comment.
+
+console.log(document.children[0].childNodes[2].childNodes[11].childNodes)
+//NodeList(9) [text, li, text, li, text, li, text, li, text]                 all the nodes including text, comments
+console.log(document.children[0].childNodes[2].childNodes[11].children)
+//HTMLCollection(4) [li, li, li, li]                                         elements nodes
+
+
+
+// 12. Write a function that logs the tag names of all direct child elements of `<body>`.
+
+    function displayTags(){
+        console.log(document.children[0].childNodes[2].children)
+    }
+    displayTags()
+
+// 13. Given a parent element, loop through its `childNodes` and log only the nodes that are elements (not text/comments).
+
+    function getParentChildren(parent) {
+        var chilren = parent.childNodes;
+            for (var i = 0; i < chilren.length; i++) {
+                if (chilren[i].nodeType === 1) { 
+                console.log(chilren[i].tagName);
+                }
+            }
+    }
+    getParentChildren(document.children[0].childNodes[2])
+
+// 14. Use `firstChild` and `firstElementChild` on a container and explain the difference in a comment.
+
+    var container = document.getElementById("myList");
+    console.log("firstChild:", container.firstChild); // contains text or comments
+    console.log("firstElementChild:", container.firstElementChild); // get the first element
+
+// 15. Write code to get all `<li>` elements inside a `<ul>` using `children` and explain the difference.
+
+    console.log(document.children[0].childNodes[2].childNodes[11].children) // elements nodes only
+
+// 17. Write a function that logs all sibling elements of a given element (excluding itself).
+
+    function displaySiblings(element) {
+
+        var sib = element.parentNode.children;
+
+        for (var i = 0; i < sib.length; i++) {
+            if (sib[i] !== element) {
+                console.log(sib[i].tagName);
+            }
+        }
+    }
+    displaySiblings(document.children[0].childNodes[2].childNodes[11].children[0])
+
+// 18. Use `nextSibling` and `nextElementSibling` to traverse from the first child to the last child of a `<ul>`, logging each node.
+
+    var n = document.children[0].childNodes[2].childNodes[11].firstChild;
+    while (n) {
+        console.log(n.tagName);
+        n = n.nextSibling;
+    }
+    var elem = document.children[0].childNodes[2].childNodes[11].firstElementChild;
+    while (elem) {
+        console.log(elem.tagName);
+        elem = elem.nextElementSibling;
+    }
+
+
+// 19. Count how many element children a given node has (not using `children.length`).
+
+    function countElementChildren(node) {
+    var count = 0;
+    var n = node.firstChild;
+    while (n) {
+      if (n.nodeType === 1) count++;
+      n = n.nextSibling;
+    }
+    return count;
+  }
+  console.log(countElementChildren(document.children[0].childNodes[2].childNodes[11]));
+
+// 20. Write a function that takes the first form element and logs the names and values of all its input fields using the `elements` collection.
+
+    function logFormElements() {
+        var form = document.forms[0];
+        var elems = form.elements;
+        for (var i = 0; i < elems.length; i++) {
+        console.log(elems[i].name, elems[i].value);
+        }
+    }
+    logFormElements();
+
+// 21. Access all forms in the document using `document.forms` and log their names.
+
+   for (var i = 0; i < document.forms.length; i++) {
+    console.log("Form:", document.forms[i].name);
+  }
+
+
+// 22. Access all images in the document using `document.images` and log their `src` attributes.
+
+    for (var i = 0; i < document.images.length; i++) {
+        console.log("Image src:", document.images[i].src);
+    }
+
+// 23. Write a function that takes a form and disables all its input fields using the `elements` collection.
+
+    function disableForm(form) {
+        var elems = form.elements;
+        for (var i = 0; i < elems.length; i++) {
+        elems[i].disabled = true;
+        }
+    }
+
+// 24. Use `Array.from` to convert `document.images` to an array and filter images with width > 100px.
+
+    var imgs = Array.prototype.slice.call(document.images);
+    var bigImgs = [];
+    for (var i = 0; i < imgs.length; i++) {
+        if (imgs[i].width > 100) {
+        bigImgs.push(imgs[i]);
+        }
+    }
+
+
+    </script>
+
+
+</body>
+</html>

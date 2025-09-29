@@ -1,0 +1,33 @@
+/* p {
+    color: red;
+} */
+/* 
+p, div{
+ color: red;   
+} */
+/* 
+#mydiv>p.mainClass{
+    color: red;
+} */
+/* 
+div p{
+    color: red;
+} */
+/* 
+input[type="text"].myClass{
+
+    background-color: red;
+} */
+/* 
+div ~ span{
+    color: red;
+} */
+/* 
+p.myClass{
+    color: red;
+} */
+/* 
+#myDiv{
+    background-color: red;
+} */
+

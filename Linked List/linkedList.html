@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linked List UI</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+      }
+      h2 {
+        margin-bottom: 40px;
+      }
+      input {
+        padding: 10px;
+        width: 200px;
+        border-radius: 15px;
+        margin-right: 20px;
+      }
+      button {
+        padding: 10px 15px;
+        margin: 5px;
+        cursor: pointer;
+        border: none;
+        border-radius: 15px;
+        background-color: #007bff;
+        color: white;
+    }
+    button:hover {
+        background-color: #0056b3;
+        transition: 0.3s;
+      }
+      .list-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin-top: 30px;
+      }
+      .node {
+        padding: 15px 25px;
+        background: #007bff;
+        color: white;
+        border-radius: 8px;
+        position: relative;
+        font-weight: bold;
+    }
+    .node.removing {
+        opacity: 0;
+        transition: 0.8s;
+      }
+      .arrow {
+        font-size: 20px;
+        font-weight: 600;
+        color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Linked List Visualizer</h2>
+
+    <div class="controls">
+      <input type="text" id="valueInput" placeholder="Enter value" />
+      <button onclick="pushNode()">Push</button>
+      <button onclick="popNode()">Pop</button>
+    </div>
+
+    <div class="list-container" id="listContainer"></div>
+
+    <script>
+      function Node(value) {
+        this.value = value;
+        this.next = null;
+      }
+
+      function LinkedList() {
+        this.head = null;
+      }
+
+      LinkedList.prototype.push = function (value) {
+        var newNode = new Node(value);
+
+        if (this.head === null) {
+          this.head = newNode;
+        } else {
+          var current = this.head;
+          while (current.next !== null) {
+            current = current.next;
+          }
+          current.next = newNode;
+        }
+      };
+
+      LinkedList.prototype.pop = function () {
+        if (this.head === null) return null;
+
+        if (this.head.next === null) {
+          var val = this.head.value;
+          this.head = null;
+          return val;
+        }
+
+        var current = this.head;
+        var prev = null;
+        while (current.next !== null) {
+          prev = current;
+          current = current.next;
+        }
+        prev.next = null;
+        return current.value;
+      };
+
+      LinkedList.prototype.toArray = function () {
+        var arr = [];
+        var current = this.head;
+        while (current !== null) {
+          arr.push(current.value);
+          current = current.next;
+        }
+        return arr;
+      };
+
+      var list = new LinkedList();
+
+      function renderList() {
+        var container = document.getElementById("listContainer");
+        container.innerHTML = "";
+        var arr = list.toArray();
+
+        for (var i = 0; i < arr.length; i++) {
+          var nodeDiv = document.createElement("div");
+          nodeDiv.className = "node";
+          nodeDiv.textContent = arr[i];
+          container.appendChild(nodeDiv);
+
+          if (i < arr.length - 1) {
+            var arrow = document.createElement("div");
+            arrow.className = "arrow";
+            arrow.textContent = "→";
+            container.appendChild(arrow);
+          }
+        }
+      }
+
+      function pushNode() {
+        var input = document.getElementById("valueInput");
+        var value = input.value.trim();
+        if (value === "") return;
+        list.push(value);
+        input.value = "";
+        renderList();
+      }
+
+      function popNode() {
+        var container = document.getElementById("listContainer");
+        if (container.lastChild) {
+          if (container.lastChild.classList.contains("arrow")) {
+            container.removeChild(container.lastChild);
+          }
+          var lastNode = container.lastChild;
+          if (lastNode) {
+            lastNode.classList.add("removing");
+            setTimeout(() => {
+              list.pop();
+              renderList();
+            }, 800);
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

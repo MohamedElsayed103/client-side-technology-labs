@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ <style>
+      .target-div {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-top: 10px;
+      }
+      .class-a {
+        background-color: yellow;
+        color: black;
+      }
+      .class-b {
+        background-color: blue;
+        color: white;
+      }
+      .hidden {
+        display: none;
+      }
+      img{
+        width: 400px;
+        height: 400px;
+      }
+      #slider {
+  text-align: center;
+  margin-top: 20px;
+}
+#slider-controls {
+  margin-top: 10px;
+}
+#slider-controls button {
+  margin: 0 5px;
+  padding: 6px 12px;
+}
+    </style>
+  </head>
+  <body>
+    <h1>Day4 DOM</h1>
+    <div id="my-div">
+      <p id="my-p">Hello ISI</p>
+    </div>
+    <form action="test.html">
+      <input type="text" id="my-input" placeholder="Type something..." />
+      <input
+        type="email"
+        name="user-email"
+        id="my-email"
+        placeholder="Type your email..."
+      />
+      <select name="user-country" id="my-select">
+        <option value="us">United States</option>
+        <option value="EG">Egypt</option>
+        <option value="uk">United Kingdom</option>
+      </select>
+      <br />
+      <button type="submit">Submit</button>
+    </form>
+    <div class="target-div" id="div-2">
+      <h3>create element using js</h3>
+      <p>
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eaque,
+        reiciendis!
+      </p>
+    </div>
+
+    <div id="slider">
+        <img id="slider-img" src="images/image1.avif" />
+        <div id="slider-controls">
+            <button id="prevBtn" type="button">Prev</button>
+            <button id="nextBtn" type="button">Next</button>
+            <button id="startBtn" type="button">Start</button>
+            <button id="stopBtn" type="button">Stop</button>
+        </div>
+    </div>
+
+
+    <script>
+// 1. Select the first <div> on the page using getElementsByTagName and log its innerHTML.
+
+console.log(document.getElementsByTagName("div")[0].innerHTML);
+
+// 2. Using getElementById change the text of #my-p to "Hello DOM".
+
+ document.getElementById("my-p").innerHTML = "<p>Hello Dom</p>";
+ 
+
+// 3. Use querySelector to select the element with class "target-div" and log its nodeName.
+
+console.log(document.querySelector(".target-div").nodeName);
+
+
+// 4. Use querySelectorAll to count how many <div> elements exist; log the count.
+
+console.log(document.querySelectorAll("div").length)
+
+// 5. Use getElementsByName on the email input (name="user-email") and set its value to "user@test.com".
+
+document.getElementsByName("user-email")[0].value = "user@test.com";
+
+
+// 6. Check if the text input has a "name" attribute; if not add name="user-name" via setAttribute.
+
+
+if (!document.getElementById("my-input").hasAttribute("name")) {
+  document.getElementById("my-input").setAttribute("name","user-name");
+}
+
+// 7. Append the string " - UPDATED" to the existing innerText of #my-p (keep original text).
+
+document.getElementById("my-p").innerText += "- UPDATED"
+
+// 8. Create Images slider that work automatically and with next/prev/start/stop buttons.
+
+var imgs = ["images/image1.avif","images/image2.png","images/images3.webp","images/image4.avif","images/image5.jpeg"]
+var i = 0, interval;
+var imgTag = document.getElementById("slider-img");
+
+imgTag.src = imgs[i];
+
+function showNext(){
+    i=(i+1)%imgs.length; imgTag.src=imgs[i]; 
+}
+function showPrev(){ 
+    i=(i-1+imgs.length)%imgs.length; imgTag.src=imgs[i]; 
+}
+function startSlider(){ 
+    interval=setInterval(showNext,3000);
+}
+function stopSlider(){ 
+    clearInterval(interval); 
+}
+
+document.getElementById("nextBtn").onclick = showNext;
+document.getElementById("prevBtn").onclick = showPrev;
+document.getElementById("startBtn").onclick = startSlider;
+document.getElementById("stopBtn").onclick = stopSlider;
+
+// 9. Set the placeholder of the text input to "Type your full name" using setAttribute.
+
+document.querySelector("[type = text]").setAttribute("placeholder", "Type your full name")
+
+// 10. Log whether the email input has attribute "required"; if missing add it.
+
+if(!(document.querySelector("[type = email]").hasAttribute("required"))){
+    document.querySelector("[type = email]").setAttribute("required", true)
+}
+console.log(document.querySelector("[type = email]"))
+
+// 11. Write function getSelectedValue(selectId) returning the current selected option value.
+
+function getSelectedValue(selectId){
+    return document.getElementById(selectId).value;
+}
+console.log(getSelectedValue("my-select"));
+
+// 12. Loop through all options of the select and log each option's text and value.
+
+    for(op of document.getElementById("my-select").options){
+        console.log(op.innerText,op.value)
+    }
+
+// 13. Programmatically select the option with value "EG".
+
+    for(op of document.getElementById("my-select").options){
+        if(op.value ==="EG"){ 
+            op.selected = true;
+            break;
+        }
+    }
+
+// 14. Create function selectByText(selectId, text) that selects the first option whose text matches exactly.
+
+function selectByText(selectId, text){
+    for(op of document.getElementById(selectId).options){
+        if(op.value ===text){ 
+            op.selected = true;
+            break;
+        }
+    }
+}
+selectByText("my-select", "us")
+
+// 15. Replace innerHTML of #div-2 with a <p><b>Bold Text</b></p> (ensure bold renders, not printed literally).
+
+document.getElementById("div-2").innerHTML="<p><b>Bold Text</b></p>";
+
+// 16. Add classes class-a and class-b to #div-2 then remove class-b (using classList).
+
+var d2=document.getElementById("div-2");
+d2.classList.add("class-a");
+d2.classList.add("class-b");
+d2.classList.remove("class-b");
+
+// 17. Toggle class "hidden" on #div-2 twice; comment final visibility.
+
+d2.classList.toggle("hidden");
+d2.classList.toggle("hidden"); // 
+
+// 18. Create function insertAfter(refNode, newNode) that inserts newNode immediately after refNode.
+
+function insertAfter(refNode,newNode){
+  refNode.parentNode.insertBefore(newNode,refNode.nextSibling);
+}
+
+// 19. Create a new <div> saying "Dynamic Box" with yellow background and append inside #div-2.
+
+var box=document.createElement("div");
+box.innerHTML="<P>Dynamic Box</p>";
+box.style.backgroundColor="yellow";
+d2.appendChild(box);
+
+// 20. Insert a new <p> BEFORE the first child of #div-2 (insertBefore).
+
+var newP=document.createElement("p");
+newP.innerHTML="Inserted First Child";
+d2.insertBefore(newP,d2.firstChild);
+    
+// 21. Insert a <span> with text "AFTER END" right after #div-2 using insertAdjacentHTML.
+
+d2.insertAdjacentHTML("afterend","<span>AFTER END</span>");
+
+// 22. Form onsubmit: prevent default and log values of text, email, and select inputs.
+
+document.querySelector("form").onsubmit=function(e){
+  e.preventDefault();
+  console.log("Text:", document.getElementById("my-input").value);
+  console.log("Email:", document.getElementById("my-email").value);
+  console.log("Select:", getSelectedValue("my-select"));
+};
+
+// 23. Add input event on the text input that logs its length whenever it changes.
+
+document.getElementById("my-input").oninput=function(){ console.log("Length:",this.value.length); };
+
+// 24. Write validateEmailSimple(value) returning true if value contains both '@' and '.'; add 2 passing / 2 failing examples (comments).
+
+function validateEmailSimple(value){
+  return value.indexOf("@")!==-1 && value.indexOf(".")!==-1;
+}
+console.log(validateEmailSimple("mohamed@gmail.com")); // true
+console.log(validateEmailSimple("omar@aly.org")); // true
+console.log(validateEmailSimple("mohamed")); // false
+console.log(validateEmailSimple("omar.com")); // false
+
+// 25. Create an element, append it to #div-2, then remove it using parent.removeChild(child).
+
+var tmp=document.createElement("div");
+tmp.innerHTML="Temp Element";
+d2.appendChild(tmp);
+d2.removeChild(tmp);
+
+// 25. Create an element, append it to <div id="wrapper">
+//   <p id="first">First</p>
+//   <p id="second">Second</p>
+// </div>
+
+var newDiv=document.createElement("div");
+newDiv.id="wrapper";
+newDiv.innerHTML='<p id="first">First</p><p id="second">Second</p>';
+document.body.appendChild(newDiv);
+var newEl=document.createElement("p");
+newEl.innerHTML="Inserted in newDiv";
+newDiv.appendChild(newEl);
+
+// 26. Clone #div-2 , set clone id="div-2-clone", and insert it after original using insertAfter.
+
+var clone=d2.cloneNode(true);
+clone.id="div-2-clone";
+insertAfter(d2,clone);
+
+// 27. Highlight all text & email inputs (green border) in a function highlightInputs(form) and call it on DOMContentLoaded.
+
+function highlightInputs(form){
+  var inputs=form.querySelectorAll("input[type=text],input[type=email]");
+  for (var i=0;i<inputs.length;i++){
+    inputs[i].style.border="2px solid green";
+  }
+}
+document.addEventListener("DOMContentLoaded",function(){
+  highlightInputs(document.querySelector("form"));
+});
+
+// 28. Build function buildCard(title, content) returning <div class="card"> with an <h3> and <p>; append two cards to body.
+
+function buildCard(title,content){
+  var div=document.createElement("div");
+  div.className="card";
+  var h3=document.createElement("h3"); h3.innerHTML=title;
+  var p=document.createElement("p"); p.innerHTML=content;
+  div.appendChild(h3);div.appendChild(p);
+  return div;
+}
+document.body.appendChild(buildCard("Card 1","Content 1"));
+document.body.appendChild(buildCard("Card 2","Content 2"));
+
+// 29. Add delegated click listener on body logging when a .card is clicked.
+
+document.body.addEventListener("click",function(e){
+  if (e.target.classList.contains("card")) {
+    console.log("Card clicked:",e.target);
+  }
+});
+
+// 30. Reflection (comment): Which two tasks were most challenging and why?
+
+//  slider was too long to impelement and events because the logic of it
+
+
+// 31. create and unordered list dynamically with at 10 items, the odd list items should have class "odd" and even items "even", -create the two classes in your CSS file-
+    
+var ul=document.createElement("ul");
+for (var i=1;i<=10;i++){
+  var li=document.createElement("li");
+  li.innerHTML="Item "+i;
+  li.className=(i%2===0)?"even":"odd";
+  ul.appendChild(li);
+}
+document.body.appendChild(ul);
+console.log(document.getElementsByClassName("odd"))
+console.log(document.getElementsByClassName("even"))
+
+
+</script>
+    
+</body>
+</html>

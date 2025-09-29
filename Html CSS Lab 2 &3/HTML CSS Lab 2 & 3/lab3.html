@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day Two</title>
+  </head>
+  <body>
+    <table
+      border="4px"
+      bgcolor="wheat"
+      width="700px"
+      bordercolor="green"
+      summary="this table is listing the students in ISI"
+    >
+      <caption>
+        Students in ISI
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Student Name</th>
+          <th scope="col">Major</th>
+          <th scope="col">City</th>
+          <th scope="col">Age</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Omar</th>
+          <td>Web</td>
+          <td>Alex</td>
+          <td>28</td>
+          <td>Active</td>
+        </tr>
+        <tr>
+          <td>Kareem</td>
+          <td width="50%" align="right">OS</td>
+          <td>Cairo</td>
+          <td>25</td>
+          <td>inactive</td>
+        </tr>
+        <tr>
+          <td>mona</td>
+          <td width="50%" align="right">OS</td>
+          <td colspan="2" height="120px" valign="bottom" align="center">
+            City and age pending
+          </td>
+          <td>pending</td>
+        </tr>
+        <tr>
+          <td>Asmaa</td>
+          <td>IoT</td>
+          <td>Cairo</td>
+          <td>18</td>
+          <td rowspan="2">New</td>
+        </tr>
+        <tr>
+          <td>Karema</td>
+          <td>IoT</td>
+          <td>Alex</td>
+          <td>33</td>
+        </tr>
+      </tbody>
+    </table>
+    <hr />
+    <hr />
+    <hr />
+    <br /><br /><br /><br />
+    <form method="post">
+      <label for="first-name">first Name</label>
+      <input
+        type="text"
+        id="first-name"
+        name="first-name"
+        value="Omar"
+        readonly
+      />
+      <label for="last-name">Last Name</label>
+      <input
+        type="text"
+        id="last-name"
+        name="last-name"
+        placeholder="ex. Mosleh"
+      />
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="enter your password"
+        minlength="3"
+        maxlength="8"
+        
+      />
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="enter your Email"
+      />
+      <label for="age">Age</label>
+      <input
+        type="number"
+        id="age"
+        name="age"
+        min="15"
+        max="100"
+        value="15"
+        step="5"
+      />
+      <label for="branch-cairo">Cairo</label>
+      <input type="checkbox" name="branches" id="branch-cairo" value="Cairo" />
+      <label for="branch-alex">Alex</label>
+      <input type="checkbox" name="branhes" id="branch-alex" value="Alex" />
+      <label for="branch-sharm">Sharm</label>
+      <input type="checkbox" name="branches" id="branch-sharm" value="Sharm" />
+      <br />
+      <input type="radio" name="Gender" id="gender-male" value="male" />
+      <label for="gender-male">Male</label>
+      <input type="radio" name="Gender" id="gender-female" value="female" />
+      <label for="gender-female">Female</label>
+      <input type="radio" name="Gender" id="other" value="Other" />
+      <label for="other">Other</label>
+
+      <hr />
+      <select name="Country" id="country" multiple size="2">
+        <option value="">--&lt;press ctrl+&gt;--</option>
+        <option value="EG">Egypt</option>
+        <option value="USA">USA</option>
+        <option value="KSA">KSA</option>
+        <option value="UAE">UAE</option>
+      </select>
+
+
+      <input type="file" accept=".pdf">
+      <label for="feed-back">Leave Your feedback</label>
+      <textarea name="feed-back" id="feed-back" cols="20" rows="8"></textarea>
+
+      <input type="submit" value="Send Data" />
+      <input type="reset" value="reset Data" />
+    </form>
+  </body>
+</html>

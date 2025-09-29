@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // 1- Write a function that greets a user, using a default parameter for the name.
+
+      function greets(user = "mohamed") {
+        console.log(`Hello ${user}`);
+      }
+
+      // 2- Write a function that calculates the total price with a default tax rate parameter.
+
+      function taxCalc(price, tax = 0.4) {
+        console.log(price + price * tax);
+      }
+
+      // 3- Write a function that creates a user object, using a default role parameter.
+
+      function createUser(name, role = "user") {
+        return { name, role };
+      }
+
+      // 4- Write a function that multiplies any number of arguments using the rest operator.
+
+      function multi(...x) {
+        return x.reduce((acc, num) => {
+          return acc * num;
+        }, 1);
+      }
+
+      // 5- Write a function that multiplies the first argument by the sum of all the rest using the rest operator.
+
+      function multiFirst(a, ...x) {
+        return (
+          a *
+          x.reduce((acc, num) => {
+            return acc + num;
+          }, 0)
+        );
+      }
+
+      // 6- Write a function that takes a variable number of strings and returns them as a single array using the rest operator.
+
+      function combine(...str) {
+        return str;
+      }
+
+      // 7- Create a new array by combining two arrays using the spread operator.
+
+      // const arr1 = [1,2,3]
+      // const arr2 = [4,5]
+      // let arr3 = [...arr1 , ...arr2]
+      // console.log(arr3)
+
+      // 8- Copy an array using the spread operator.
+
+      // const arr1 = [1,2,3]
+      // let arr2 = [...arr1]
+      // console.log(arr2)
+
+      // 9- Merge two objects into one using the spread operator.
+
+      // let obj1 = {
+      //     name: "mohamed",
+      //     age: 22
+      // }
+      // let obj2 = {
+      //     address: "magaaioafasdf",
+      //     city:"Cairo"
+      // }
+      // let obj3 = {...obj1,...obj2}
+      // console.log(obj3)
+
+      // 10- Update a property in an object using the spread operator to create a new object.
+
+      // let obj1 = {
+      //     name: "mohamed",
+      //     age: 22
+      // }
+      // let obj2 = {...obj1 , age:20}
+      // console.log(obj2)
+
+      // 11- Destructure an array to get the first and second elements into variables.
+
+      // const arr = ["hola" , "hello" , "hi"]
+      // let [g1 , g2] = [...arr]
+
+      // 12- Destructure an array to get the first element and the rest into another array.
+
+      // const arr = ["hola" , "hello" , "hi"]
+      // let [g1 , ...g2] = [...arr]
+
+      // 13- Destructure an object to extract two properties into variables.
+
+      // let obj1 = {
+      //     name: "mohamed",
+      //     age: 22,
+      //     address: "afdsafeafa"
+      // }
+      // let {name, age} = obj1
+
+      // 14- Destructure an object and rename the extracted properties.
+
+    //   let obj1 = {
+    //       name: "mohamed",
+    //       age: 22,
+    //       address: "afdsafeafa"
+    //   }
+      // let {name: firstName, age: exp} = obj1
+
+      // 15- Write a function that takes an object as a parameter and uses destructuring in the parameter list to extract specific properties.
+
+    //   function dest(obj, ...properties) {
+
+    //     let result = {};
+
+    //     for (let prop of properties) {
+    //       if (prop in obj) {
+    //         result[prop] = obj[prop];
+    //       }
+    //     }
+    //     return result;
+    //   }
+    </script>
+  </body>
+</html>
